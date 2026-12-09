@@ -1,0 +1,37 @@
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
+import "../globals.css";
+import { FingerprintProvider } from "@/components/fingerprint-provider";
+import { Toaster } from "sonner";
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+
+  if (!routing.locales.includes(locale as (typeof routing.locales)[number])) {
+    notFound();
+  }
+
+  const messages = await getMessages();
+
+  return (
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body
+        className="min-h-screen bg-background font-sans antialiased"
+        suppressHydrationWarning
+      >
+        <NextIntlClientProvider messages={messages}>
+          <FingerprintProvider>{children}</FingerprintProvider>
+          <Toaster position="top-center" theme="light" richColors />
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

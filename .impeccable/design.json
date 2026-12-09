@@ -1,0 +1,15 @@
+{
+  "productMode": "operate",
+  "direction": "Apple-inspired light editorial studio",
+  "tokens": {
+    "background": "#F7F8FA",
+    "surface": "#FFFFFF",
+    "text": "#171717",
+    "secondaryText": "#667085",
+    "border": "#E8EAED",
+    "primary": "#E8553A",
+    "success": "#10B981"
+  },
+  "motionMs": [160, 240],
+  "responsiveWidths": [390, 768, 1024, 1280, 1440, 1920]
+}

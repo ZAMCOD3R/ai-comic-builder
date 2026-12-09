@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.env*
+!.env.example
+data*
+uploads
+test-results
+coverage
+playwright-report
+hyperframes/renders
+*.db
+*.sqlite*
+*.tsbuildinfo
+*.log
+.codex
+.claude

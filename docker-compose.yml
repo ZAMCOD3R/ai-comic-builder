@@ -1,0 +1,17 @@
+services:
+  zam-comic-studio:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    environment:
+      - NODE_ENV=production
+      - DISABLE_STANDALONE=1
+      - DATABASE_URL=file:/app/data/aicomic.db
+      - UPLOAD_DIR=/app/uploads
+      - STORYBOOK_RENDER_BROWSER=/usr/bin/chromium
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    restart: unless-stopped

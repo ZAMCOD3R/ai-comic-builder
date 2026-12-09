@@ -1,0 +1,13 @@
+ZAM AI Comic Builder
+Copyright 2026 ZAMCOD3R contributors
+
+This product includes software derived from AIComicBuilder:
+https://github.com/twwch/AIComicBuilder
+
+The upstream project and this derivative distribution are provided under the
+Apache License, Version 2.0. A complete copy of the license is included in the
+LICENSE file.
+
+ZAM-specific product design, workflow, quality, security, storybook, comic,
+and video-pipeline modifications are documented in this repository's source
+history and documentation.

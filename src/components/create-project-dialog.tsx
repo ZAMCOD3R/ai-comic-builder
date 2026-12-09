@@ -1,0 +1,138 @@
+"use client";
+
+import { useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
+import { Plus, Loader2, Sparkles } from "lucide-react";
+import { apiFetch } from "@/lib/api-fetch";
+import { toast } from "sonner";
+
+export function CreateProjectDialog() {
+  const t = useTranslations();
+  const router = useRouter();
+  const locale = useLocale();
+  const [open, setOpen] = useState(false);
+  const [title, setTitle] = useState("");
+  const [creationMode, setCreationMode] = useState<"storyboard" | "theory_to_comic">("theory_to_comic");
+  const [loading, setLoading] = useState(false);
+
+  async function handleCreate() {
+    const trimmed = title.trim();
+    if (!trimmed || loading) return;
+    setLoading(true);
+
+    try {
+      const res = await apiFetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: trimmed, creationMode }),
+      });
+
+      const project = await res.json();
+      setOpen(false);
+      setTitle("");
+      router.push(
+        creationMode === "theory_to_comic"
+          ? `/${locale}/project/${project.id}/theory`
+          : `/${locale}/project/${project.id}/episodes`
+      );
+    } catch (err) {
+      console.error("Create project error:", err);
+      toast.error(err instanceof Error ? err.message : t("common.createFailed"));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger
+        render={<Button size="sm" className="gap-1.5" />}
+      >
+        <Plus className="h-3.5 w-3.5" />
+        {t("dashboard.newProject")}
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-[--primary]" />
+            {t("dashboard.newProject")}
+          </DialogTitle>
+        </DialogHeader>
+        <div className="space-y-4 pt-2">
+          <div className="space-y-2">
+            <Label htmlFor="title">{t("project.title")}</Label>
+            <Input
+              id="title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="My Epic Comic..."
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                  handleCreate();
+                }
+              }}
+              autoFocus
+            />
+          </div>
+          <div className="space-y-2">
+            <Label>{t("dashboard.creationMode")}</Label>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setCreationMode("storyboard")}
+                className={`rounded-xl border p-3 text-left transition-all ${
+                  creationMode === "storyboard"
+                    ? "border-primary bg-primary/5 ring-1 ring-primary"
+                    : "border-[--border-subtle] hover:border-[--border-hover]"
+                }`}
+              >
+                <p className="text-xs font-semibold text-[--text-primary]">
+                  {t("dashboard.modeStoryboard")}
+                </p>
+                <p className="mt-1 text-[11px] text-[--text-muted]">
+                  {t("dashboard.modeStoryboardDesc")}
+                </p>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCreationMode("theory_to_comic")}
+                className={`rounded-xl border p-3 text-left transition-all ${
+                  creationMode === "theory_to_comic"
+                    ? "border-primary bg-primary/5 ring-1 ring-primary"
+                    : "border-[--border-subtle] hover:border-[--border-hover]"
+                }`}
+              >
+                <p className="text-xs font-semibold text-[--text-primary]">
+                  {t("dashboard.modeTheory")}
+                </p>
+                <p className="mt-1 text-[11px] text-[--text-muted]">
+                  {t("dashboard.modeTheoryDesc")}
+                </p>
+              </button>
+            </div>
+          </div>
+          <Button
+            onClick={handleCreate}
+            disabled={loading || !title.trim()}
+            className="w-full"
+          >
+            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+            {loading ? t("common.loading") : t("common.create")}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
