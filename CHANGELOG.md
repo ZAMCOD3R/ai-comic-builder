@@ -21,9 +21,9 @@ All notable changes to ZAM AI Comic Builder Pro are documented here.
 
 ### Security
 
-- Upgrade Next.js and `eslint-config-next` from 16.1.6 to 16.5.1.
+- Upgrade Next.js from 16.1.6 to 16.5.1 while retaining the compatible `eslint-config-next` 16.1.6 rule set.
 - Upgrade affected direct dependencies and converge vulnerable transitive packages on reviewed patched versions.
-- Reduce the production dependency audit from 205 findings (7 critical, 83 high) to 6 findings (0 critical, 0 high).
+- Reduce the production dependency audit from 205 findings (7 critical, 83 high) to 5 moderate findings (0 critical, 0 high, 0 low).
 - Move pnpm build-script decisions to the workspace `allowBuilds` policy.
 - Exclude secrets, databases, uploads, generated media, caches, test output, and build artifacts from Git and Docker contexts.
 

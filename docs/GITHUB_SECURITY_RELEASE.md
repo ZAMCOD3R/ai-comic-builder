@@ -9,7 +9,7 @@
 | Package | Before | After |
 | --- | --- | --- |
 | `next` | 16.1.6 | 16.5.1 |
-| `eslint-config-next` | 16.1.6 | 16.5.1 |
+| `eslint-config-next` | 16.1.6 | 16.1.6 (compatibility pin) |
 | `@google/genai` | 1.44.0 | 1.52.0 |
 | `drizzle-orm` | 0.45.1 | 0.45.4 |
 | `shadcn` | 4.0.2 | 4.24.1 |
@@ -22,21 +22,20 @@
 | `openai` | 6.27.0 | 6.49.0 |
 | `@tailwindcss/postcss` | 4.2.1 | 4.3.5 |
 
-Reviewed pnpm overrides pin patched versions of `@xmldom/xmldom`, `brace-expansion`, `cross-spawn`, `lodash`, `picomatch`, `protobufjs`, `source-map-js`, `ws`, and `zod`. Overrides remain exact and are covered by install, test, lint, typecheck, build, and browser checks.
+Reviewed pnpm overrides pin patched versions of `@babel/core`, `@xmldom/xmldom`, `brace-expansion`, `cross-spawn`, `flatted`, `js-yaml`, `lodash`, `picomatch`, `protobufjs`, `source-map-js`, `ws`, and `zod`. `eslint-plugin-react-hooks` remains on the previously verified 7.0.1 rule set so the security upgrade does not turn existing application patterns into release-blocking lint errors. Overrides remain exact and are covered by install, test, lint, typecheck, build, and browser checks.
 
 ## Audit result
 
 | Audit | Critical | High | Moderate | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Before | 7 | 83 | 101 | 14 |
-| After | 0 | 0 | 5 | 1 |
+| After | 0 | 0 | 5 | 0 |
 
 `pnpm audit --prod --audit-level=high` is the publication gate and passes when no high or critical production advisory remains.
 
 ## Remaining findings
 
 - Five moderate transitive findings remain in `baseline-browser-mapping`, `glob`, and `minimatch` paths.
-- One low transitive finding remains in `@babel/core` through the Shadcn toolchain.
 - The `glob`/`minimatch` remediations reported by the registry require incompatible major-version forcing beneath Archiver and Google authentication tooling. They are not forced in this release because that could silently break ZIP export or authentication support.
 - These findings remain visible in the full audit and must be revisited when compatible parent releases are available.
 
