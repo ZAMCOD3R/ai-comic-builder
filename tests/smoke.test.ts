@@ -3,10 +3,10 @@ import test from "node:test";
 
 // Keep these smoke tests dependency-light and safe for CI: no network or AI calls.
 
-import { isDemoAuthEnabled, parseDemoSession, serializeDemoSession } from "../src/lib/demo-auth.ts";
-import { buildLanguagePromptDirective, normalizeLanguage } from "../src/lib/language.ts";
-import { maskApiKey, sanitizeAgentRow } from "../src/lib/mask-secret.ts";
-import { uploadUrl } from "../src/lib/utils/upload-url.ts";
+import { isDemoAuthEnabled, parseDemoSession, serializeDemoSession } from "../src/lib/demo-auth";
+import { buildLanguagePromptDirective, normalizeLanguage } from "../src/lib/language";
+import { maskApiKey, sanitizeAgentRow } from "../src/lib/mask-secret";
+import { uploadUrl } from "../src/lib/utils/upload-url";
 
 test("API credentials are masked before returning agent rows", () => {
   assert.equal(maskApiKey(""), "");
@@ -36,12 +36,13 @@ test("upload paths become stable upload API URLs on Windows and POSIX", () => {
 });
 
 test("demo sessions parse safely and remain disabled in production", () => {
-  const previousNodeEnv = process.env.NODE_ENV;
-  const previousDemoAuth = process.env.DEMO_AUTH_ENABLED;
+  const mutableEnv = process.env as Record<string, string | undefined>;
+  const previousNodeEnv = mutableEnv.NODE_ENV;
+  const previousDemoAuth = mutableEnv.DEMO_AUTH_ENABLED;
 
   try {
-    process.env.NODE_ENV = "development";
-    process.env.DEMO_AUTH_ENABLED = "true";
+    mutableEnv.NODE_ENV = "development";
+    mutableEnv.DEMO_AUTH_ENABLED = "true";
     assert.equal(isDemoAuthEnabled(), true);
 
     const serialized = serializeDemoSession({
@@ -53,12 +54,12 @@ test("demo sessions parse safely and remain disabled in production", () => {
     assert.equal(parseDemoSession(encodeURIComponent(serialized))?.name, "Creator");
     assert.equal(parseDemoSession("not-json"), null);
 
-    process.env.NODE_ENV = "production";
+    mutableEnv.NODE_ENV = "production";
     assert.equal(isDemoAuthEnabled(), false);
   } finally {
-    if (previousNodeEnv === undefined) delete process.env.NODE_ENV;
-    else process.env.NODE_ENV = previousNodeEnv;
-    if (previousDemoAuth === undefined) delete process.env.DEMO_AUTH_ENABLED;
-    else process.env.DEMO_AUTH_ENABLED = previousDemoAuth;
+    if (previousNodeEnv === undefined) delete mutableEnv.NODE_ENV;
+    else mutableEnv.NODE_ENV = previousNodeEnv;
+    if (previousDemoAuth === undefined) delete mutableEnv.DEMO_AUTH_ENABLED;
+    else mutableEnv.DEMO_AUTH_ENABLED = previousDemoAuth;
   }
 });
