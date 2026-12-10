@@ -6,6 +6,12 @@ ZAM AI Comic Builder Pro is a self-hosted creative studio for turning a compact 
 
 Built with Next.js 16, React 19, TypeScript, Drizzle ORM, SQLite, and server-side adapters for Google Gemini, Groq, and OpenAI.
 
+## Portfolio highlights
+
+**Focus:** AI orchestration, visual editing, structured storytelling and document/media export.
+
+**Release status:** Self-hosted development project. Public hosted demo is not available. See the attribution and verification sections for the distinction between upstream foundations and subsequent enhancements.
+
 ## Product preview
 
 | Desktop studio | Responsive studio |
